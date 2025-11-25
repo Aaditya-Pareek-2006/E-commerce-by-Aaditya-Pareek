@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>E-Commerce Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: whitesmoke;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    /* Top logo area */
+    .logo {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: black;
+    }
+
+    .logo span {
+      color: orange;
+    }
+
+    /* Login box */
+    .login-container {
+      background-color: white;
+      border: 1px solid lightgray;
+      border-radius: 4px;
+      width: 100%;
+      max-width: 360px;
+      padding: 20px 26px;
+    }
+
+    .login-container h1 {
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 14px;
+      border-radius: 3px;
+      border: 1px solid gray;
+      outline: none;
+    }
+
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      border-color: orange;
+      box-shadow: 0 0 3px orange;
+    }
+
+    .error {
+      font-size: 12px;
+      color: darkred;
+      margin-top: 3px;
+      min-height: 14px;
+    }
+
+    .success {
+      font-size: 13px;
+      color: green;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+
+    .remember-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 8px 0;
+      border-radius: 3px;
+      border: 1px solid goldenrod;
+      background: linear-gradient(to bottom, moccasin, gold);
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn-primary:hover:enabled {
+      background: linear-gradient(to bottom, khaki, goldenrod);
+    }
+
+    .btn-primary:disabled {
+      cursor: not-allowed;
+      opacity: 0.8;
+    }
+
+    .helper-links {
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .helper-links a {
+      color: royalblue;
+      text-decoration: none;
+    }
+
+    .helper-links a:hover {
+      text-decoration: underline;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 18px 0;
+      font-size: 12px;
+      color: gray;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid lightgray;
+    }
+
+    .divider span {
+      margin: 0 8px;
+      white-space: nowrap;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 8px 0;
+      border-radius: 3px;
+      border: 1px solid gray;
+      background-color: lightgray;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .btn-secondary:hover {
+      background-color: gainsboro;
+    }
+
+    /* Show / hide password toggle */
+    .toggle-password {
+      position: absolute;
+      right: 10px;
+      top: 30px;
+      font-size: 12px;
+      cursor: pointer;
+      color: gray;
+      user-select: none;
+    }
+
+    .toggle-password:hover {
+      color: black;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 24px;
+      font-size: 11px;
+      color: dimgray;
+      text-align: center;
+    }
+
+    .footer a {
+      color: royalblue;
+      text-decoration: none;
+      margin: 0 6px;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fake Brand Logo -->
+  <div class="logo">Shop<span>Zone</span></div>
+
+  <!-- Login Box -->
+  <div class="login-container">
+    <h1>Sign in</h1>
+
+    <form id="loginForm" novalidate>
+      <div class="form-group">
+        <label for="email">Email or mobile number</label>
+        <input type="email" id="email" name="email" />
+        <div id="emailError" class="error"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" />
+        <span id="togglePassword" class="toggle-password">Show</span>
+        <div id="passwordError" class="error"></div>
+      </div>
+
+      <div class="remember-row">
+        <input type="checkbox" id="rememberMe" />
+        <label for="rememberMe" style="font-weight: normal;">Keep me signed in</label>
+      </div>
+
+      <button type="submit" class="btn-primary" id="loginButton">Continue</button>
+
+      <div class="helper-links">
+        <a href="#" id="forgotLink">Forgot password?</a>
+      </div>
+
+      <div id="successMessage" class="success"></div>
+    </form>
+
+    <div class="divider">
+      <span>New to ShopZone?</span>
+    </div>
+
+    <button class="btn-secondary" type="button" onclick="createAccount()">
+      Create your ShopZone account
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <a href="#">Conditions of Use</a>
+    <a href="#">Privacy Notice</a>
+    <a href="#">Help</a>
+    <div style="margin-top: 6px;">© 2025 ShopZone Clone Demo</div>
+  </div>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const emailError = document.getElementById("emailError");
+    const passwordError = document.getElementById("passwordError");
+    const successMessage = document.getElementById("successMessage");
+    const loginButton = document.getElementById("loginButton");
+    const togglePassword = document.getElementById("togglePassword");
+    const forgotLink = document.getElementById("forgotLink");
+
+    function validateEmail(email) {
+      // Simple email pattern (for demo only)
+      const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return pattern.test(email);
+    }
+
+    // Live validation on blur
+    emailInput.addEventListener("blur", () => {
+      const value = emailInput.value.trim();
+      emailError.textContent = "";
+      if (value === "") {
+        emailError.textContent = "Enter your email or mobile number";
+      } else if (!validateEmail(value)) {
+        emailError.textContent = "Enter a valid email address";
+      }
+    });
+
+    passwordInput.addEventListener("blur", () => {
+      const value = passwordInput.value.trim();
+      passwordError.textContent = "";
+      if (value === "") {
+        passwordError.textContent = "Enter your password";
+      } else if (value.length < 6) {
+        passwordError.textContent = "Password must be at least 6 characters";
+      }
+    });
+
+    // Show / hide password
+    togglePassword.addEventListener("click", () => {
+      if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        togglePassword.textContent = "Hide";
+      } else {
+        passwordInput.type = "password";
+        togglePassword.textContent = "Show";
+      }
+    });
+
+    // Forgot password (demo)
+    forgotLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      alert("Password reset flow coming soon (demo).");
+    });
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault(); // stop form from reloading page
+
+      let isValid = true;
+      emailError.textContent = "";
+      passwordError.textContent = "";
+      successMessage.textContent = "";
+
+      const emailValue = emailInput.value.trim();
+      const passwordValue = passwordInput.value.trim();
+
+      // Email validation
+      if (emailValue === "") {
+        emailError.textContent = "Enter your email or mobile number";
+        isValid = false;
+      } else if (!validateEmail(emailValue)) {
+        emailError.textContent = "Enter a valid email address";
+        isValid = false;
+      }
+
+      // Password validation
+      if (passwordValue === "") {
+        passwordError.textContent = "Enter your password";
+        isValid = false;
+      } else if (passwordValue.length < 6) {
+        passwordError.textContent = "Password must be at least 6 characters";
+        isValid = false;
+      }
+
+      if (isValid) {
+        // Fake loading state
+        loginButton.disabled = true;
+        const originalText = loginButton.textContent;
+        loginButton.textContent = "Signing in...";
+
+        setTimeout(() => {
+          successMessage.textContent =
+            "Login successful (demo only, no real backend).";
+          loginButton.disabled = false;
+          loginButton.textContent = originalText;
+        }, 1500);
+      }
+    });
+
+    function createAccount() {
+      alert("Redirecting to account creation page (demo).");
+      // In a real project: window.location.href = "signup.html";
+    }
+  </script>
+</body>
+</html>
